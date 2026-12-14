@@ -6,7 +6,7 @@
         {"display": "Charmander", "ids": ["B1a 011"]},
         {"display": "Charmeleon", "ids": ["B1a 012"]},
         {"display": "Charizard", "ids": ["B1a 013"]},
-        {"display": "Mega Charizard Y ex", "ids": ["B1a 014", "B1a 046", "B1a 056"]}
+        {"display": "Mega Charizard Y ex", "ids": ["B1a 014", "B1a 077", "B1a 087"]}
       ]
     }
   ],
@@ -185,8 +185,8 @@
     {"id": "B2 145", "name": "Lucky Ice Pop", "pack": "Fantastical Parade", "rarity": "♢♢", "tags": [""], "type": "Item"},
     {"id": "B2 146", "name": "Sail Fossil", "pack": "Fantastical Parade", "rarity": "♢", "tags": [""], "type": "Item"},
 
-    {"id": "B2 147", "name": "Protective Poncho", "pack": "Fantastical Parade", "rarity": "♢♢", "tags": [""], "type": "Tool"},
-    {"id": "B2 148", "name": "Metal Core Barrier", "pack": "Fantastical Parade", "rarity": "♢♢", "tags": [""], "type": "Tool"},
+    {"id": "B2 147", "name": "Protective Poncho", "pack": "Fantastical Parade", "rarity": "♢♢", "tags": [""], "type": "Pokémon Tool"},
+    {"id": "B2 148", "name": "Metal Core Barrier", "pack": "Fantastical Parade", "rarity": "♢♢", "tags": [""], "type": "Pokémon Tool"},
     
     {"id": "B2 149", "name": "Diantha", "pack": "Fantastical Parade", "rarity": "♢♢", "tags": [""], "type": "Supporter"},
     {"id": "B2 150", "name": "Sightseer", "pack": "Fantastical Parade", "rarity": "♢♢", "tags": [""], "type": "Supporter"},
@@ -318,6 +318,6 @@
 
     {"id": "B2 233", "name": "Meloetta", "pack": "Fantastical Parade", "rarity": "♛", "tags": ["EX"], "type": "Psychic"},
 
-    {"id": "B2 234", "name": "Protective Poncho", "pack": "Fantastical Parade", "rarity": "♛", "tags": ["EX"], "type": "Tool"}
+    {"id": "B2 234", "name": "Protective Poncho", "pack": "Fantastical Parade", "rarity": "♛", "tags": ["EX"], "type": "Pokémon Tool"}
   ]
 }

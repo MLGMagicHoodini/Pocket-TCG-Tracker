@@ -118,7 +118,7 @@
 
     {"id": "B2a 086", "name": "Electric Generator", "pack": "Paldean Wonders", "rarity": "♢♢", "tags": [""], "type": "Item"},
 
-    {"id": "B2a 087", "name": "Big Air Balloon", "pack": "Paldean Wonders", "rarity": "♢♢", "tags": [""], "type": "Tool"},
+    {"id": "B2a 087", "name": "Big Air Balloon", "pack": "Paldean Wonders", "rarity": "♢♢", "tags": [""], "type": "Pokémon Tool"},
 
     {"id": "B2a 088", "name": "Team Star Grunt", "pack": "Paldean Wonders", "rarity": "♢♢", "tags": [""], "type": "Supporter"},
     {"id": "B2a 089", "name": "Iono", "pack": "Paldean Wonders", "rarity": "♢♢", "tags": [""], "type": "Supporter"},

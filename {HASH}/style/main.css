@@ -1,7 +1,139 @@
+/* ---------- base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --panel: #f1f1f1;
+    --accent: #b0346a;
+    --row-even: #e9eef5;
+    --row-odd: #ffffff;
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    --bg: #15171c;
+    --fg: #e8e8ec;
+    --panel: #23262e;
+    --row-even: #262a33;
+    --row-odd: #1d2027;
+    color-scheme: dark;
+}
+
+html, body {
+    font-family: Verdana, "DejaVu Sans", Geneva, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+}
+
+h1, h2, h3 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 400;
+    margin: 10px 0;
+}
+
+h1 { font-size: 36px; }
+h2 { font-size: 30px; }
+h3 { font-size: 24px; }
+
+a { color: inherit; }
+
+/* ---------- tab bar ---------- */
+/* The bar wraps onto several rows (series row + set row), so it stays in the page flow (sticky). */
+.tabbar {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    background: #000;
+    color: #fff;
+}
+
+.tabbar-grey {
+    background: #9e9e9e;
+    color: #000;
+}
+
+#expansion-buttons {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.tab {
+    font: inherit;
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 8px 16px;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.tab:hover {
+    background: #ccc;
+    color: #000;
+}
+
+.tab.selected-tab,
+.tab.selected-tab:hover {
+    background: #f44336;
+    color: #fff;
+}
+
+.tab:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+.tab-right {
+    margin-left: auto;
+}
+
+.series-break {
+    flex-basis: 100%;
+    height: 0;
+}
+
+.serieslink {
+    font-weight: bold;
+}
+
+.selected-series {
+    border-bottom: 3px solid #b0346a;
+}
+
+html[data-theme="dark"] .tabbar-grey {
+    background: var(--panel);
+    color: var(--fg);
+}
+
+/* ---------- layout (12-column grid) ---------- */
 [class*="col-"] {
     float: left;
-    border: 5px solid white;
+    border: 5px solid var(--bg);
     width: 100%;
+}
+
+#expansion-bodies {
+    /* contains the floated columns so the page (and the sticky bar) has the full content height */
+    display: flow-root;
+}
+
+.expansion-body {
+    margin: 0 auto;
 }
 
 .desktop-only {
@@ -14,6 +146,7 @@
 
 tr {
     height: 30px;
+    border-bottom: 1px solid gray;
 }
 
 .cardbox {
@@ -21,78 +154,19 @@ tr {
     width: 25px;
 }
 
-/* The tab bar wraps onto several rows now that there are many sets, so it must take up its real
-   height in the page flow (sticky) instead of being fixed over the content. */
-#expansion-buttons {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-#expansion-bodies {
-    /* contains the floated columns so the page (and the sticky bar) has the full content height */
-    display: flow-root;
-}
-
-@media only screen and (max-width: 991px) {
-    /* On small screens the multi-row bar would eat the viewport, so let it scroll away */
-    #expansion-buttons {
-        position: static;
-    }
-}
-
 @media only screen and (min-width: 992px) {
-    .col-1 {
-        width: 8.33%;
-    }
-
-    .col-2 {
-        width: 16.66%;
-    }
-
-    .col-3 {
-        width: 25%;
-    }
-
-    .col-4 {
-        width: 33.33%;
-    }
-
-    .col-5 {
-        width: 41.66%;
-    }
-
-    .col-6 {
-        width: 50%;
-    }
-
-    .col-7 {
-        width: 58.33%;
-    }
-
-    .col-8 {
-        width: 66.66%;
-    }
-
-    .col-9 {
-        width: 75%;
-    }
-
-    .col-10 {
-        width: 83.33%;
-    }
-
-    .col-11 {
-        width: 91.66%;
-    }
-
-    .col-12 {
-        width: 100%;
-    }
-
-    #summary-table {
-        float: right;
-    }
+    .col-1 { width: 8.33%; }
+    .col-2 { width: 16.66%; }
+    .col-3 { width: 25%; }
+    .col-4 { width: 33.33%; }
+    .col-5 { width: 41.66%; }
+    .col-6 { width: 50%; }
+    .col-7 { width: 58.33%; }
+    .col-8 { width: 66.66%; }
+    .col-9 { width: 75%; }
+    .col-10 { width: 83.33%; }
+    .col-11 { width: 91.66%; }
+    .col-12 { width: 100%; }
 
     .cardbox {
         height: 15px;
@@ -112,16 +186,26 @@ tr {
     }
 }
 
-* {
-    box-sizing: border-box;
+@media only screen and (max-width: 991px) {
+    /* On small screens the multi-row bar would eat the viewport, so let it scroll away */
+    #expansion-buttons {
+        position: static;
+    }
+
+    /* Folded sections (the fold bars only exist on small screens) */
+    .collapsed {
+        display: none !important;
+    }
 }
 
+/* ---------- tables ---------- */
 table {
     border-collapse: collapse;
 }
 
-tr {
-    border-bottom: 1px solid gray;
+th {
+    text-align: left;
+    font-weight: bold;
 }
 
 .card-id {
@@ -129,41 +213,86 @@ tr {
     width: 80px;
 }
 
-.expansion-body {
-    margin: 0 auto
+/* Default zebra rows; packs.css overrides these for known packs, unknown packs get --pack-even/--pack-odd */
+.even-row {
+    background-color: var(--pack-even, var(--row-even));
 }
 
-.selected-tab {
-    background-color: #f44336 !important;
+.odd-row {
+    background-color: var(--pack-odd, var(--row-odd));
 }
 
-.footer {
-    position: fixed;
-    left: 0;
-    bottom: 0;
+.owned-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    background-color: black;
-    color: white;
-    text-align: center;
+    height: 100%;
+    cursor: pointer;
 }
 
+input.cardbox {
+    margin: 0;
+}
+
+.reset-filters {
+    cursor: pointer;
+}
+
+.empty-list {
+    text-align: center;
+    padding: 14px;
+}
+
+/* ---------- fold bars (phones) ---------- */
+.collapseBar {
+    background-color: #86bff8;
+    color: #000;
+    height: 35px;
+    padding-left: 5px;
+    border: 3px solid black;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 30px;
+    cursor: pointer;
+}
+
+/* ---------- missions ---------- */
 .missiontab {
     float: left;
     background-color: #D46A6A;
     overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .missiontab button {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
     background-color: inherit;
-    color: black;
-    padding: 1px 1px;
+    color: #000;
+    font: inherit;
+    padding: 4px 6px;
     width: 100%;
     border: none;
     outline: none;
     text-align: left;
     cursor: pointer;
     transition: 0.3s;
+}
+
+.mission-name {
+    overflow-wrap: anywhere;
+}
+
+.mission-count {
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+.missiontab .progress {
+    flex-basis: 100%;
 }
 
 .missionlinks.complete-mission {
@@ -178,89 +307,37 @@ tr {
     background-color: #ccc;
 }
 
-.collapseBar {
-    background-color: #86bff8;
-    height: 35px;
-    padding-left: 5px;
-    border: 3px solid black;
-    border-radius: 15px;
-    text-align: center;
-    line-height: 30px;
-}
-/* Series bar (A / B / C / Promos) above the set tabs */
-.series-break {
-    clear: both;
+.missioncontent {
+    overflow-x: auto;
 }
 
-.serieslink {
-    font-weight: bold;
+.missioncost button {
+    margin: 0 4px 6px 0;
 }
 
-.selected-series {
-    border-bottom: 3px solid #b0346a;
+.mission-total {
+    margin: 4px 0;
 }
 
-/* ---------- theme ---------- */
-:root {
-    --bg: #ffffff;
-    --fg: #000000;
-    --panel: #f1f1f1;
-    --accent: #b0346a;
-    color-scheme: light;
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
 }
 
-html[data-theme="dark"] {
-    --bg: #15171c;
-    --fg: #e8e8ec;
-    --panel: #23262e;
-    color-scheme: dark;
+.requirements {
+    width: 100%;
 }
 
-body {
-    background-color: var(--bg);
-    color: var(--fg);
+.requirements td {
+    overflow-wrap: anywhere;
 }
 
-[class*="col-"] {
-    border-color: var(--bg);
+.requirement-row {
+    cursor: pointer;
 }
 
-/* Dark mode: darken the coloured pack rows and panels with an overlay so text stays readable */
-html[data-theme="dark"] tr[class*="-pack"],
-html[data-theme="dark"] .missiontab,
-html[data-theme="dark"] .collapseBar {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55));
-}
-
-html[data-theme="dark"] .missiontab button,
-html[data-theme="dark"] .collapseBar {
-    color: var(--fg);
-}
-
-html[data-theme="dark"] .missiontab button:hover {
-    background-color: #444;
-}
-
-html[data-theme="dark"] .missiontab button.active {
-    background-color: #555;
-}
-
-html[data-theme="dark"] input[type="text"],
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] select {
-    background-color: var(--panel);
-    color: var(--fg);
-    border: 1px solid #555;
-}
-
-html[data-theme="dark"] .w3-grey,
-html[data-theme="dark"] .w3-light-grey {
-    background-color: var(--panel) !important;
-    color: var(--fg) !important;
-}
-
-html[data-theme="dark"] tr {
-    border-bottom-color: #444;
+.requirementCost {
+    white-space: nowrap;
 }
 
 /* ---------- progress bars ---------- */
@@ -286,7 +363,11 @@ html[data-theme="dark"] tr {
     margin-top: 3px;
 }
 
-/* ---------- filter chips ---------- */
+/* ---------- filters ---------- */
+.expansion-filter {
+    padding: 4px;
+}
+
 .filter-chips {
     display: flex;
     flex-wrap: wrap;
@@ -310,6 +391,13 @@ html[data-theme="dark"] tr {
     color: #fff;
 }
 
+.filter-note {
+    margin: 4px;
+    padding: 6px 10px;
+    background: var(--panel);
+    border-left: 4px solid var(--accent);
+}
+
 /* ---------- best pack ---------- */
 tr.best-pack td:first-child {
     font-weight: bold;
@@ -320,13 +408,143 @@ tr.best-pack {
     outline-offset: -2px;
 }
 
+.best-wrap {
+    padding: 8px 12px;
+}
+
+.best-table td,
+.best-table th {
+    padding: 4px 14px 4px 6px;
+}
+
+.best-row {
+    cursor: pointer;
+}
+
+.best-row:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.linklike {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- settings, messages, footer ---------- */
+.setting-body {
+    padding: 8px 4px;
+}
+
+#sync-link {
+    width: 100%;
+    max-width: 40em;
+}
+
+#maxwell-data {
+    display: block;
+    width: 100%;
+    max-width: 40em;
+    height: 8em;
+}
+
+.msg {
+    margin: 8px;
+    padding: 8px 16px;
+}
+
+.msg:empty {
+    display: none;
+}
+
+.msg-error {
+    background: #f44336;
+    color: #fff;
+}
+
+.msg-info {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.warn-banner {
+    padding: 8px 16px;
+    background: #f5b301;
+    color: #000;
+}
+
+.footer {
+    clear: both;
+    margin-top: 24px;
+    padding: 4px 8px;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+}
+
+.footer a {
+    color: #8ab4f8;
+}
+
+/* ---------- dark theme ---------- */
+/* Darken the coloured pack rows and panels with an overlay so text stays readable */
+html[data-theme="dark"] tr[class*="-pack"],
+html[data-theme="dark"] .missiontab,
+html[data-theme="dark"] .collapseBar {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55));
+}
+
+html[data-theme="dark"] .missiontab button,
+html[data-theme="dark"] .collapseBar {
+    color: var(--fg);
+}
+
+html[data-theme="dark"] .missiontab button:hover {
+    background-color: #444;
+}
+
+html[data-theme="dark"] .missiontab button.active {
+    background-color: #555;
+}
+
+html[data-theme="dark"] .missiontab {
+    background-color: #6b3434;
+    background-image: none;
+}
+
+html[data-theme="dark"] .missionlinks.complete-mission {
+    background-color: #2f6b44;
+}
+
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="search"],
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background-color: var(--panel);
+    color: var(--fg);
+    border: 1px solid #555;
+}
+
+html[data-theme="dark"] tr {
+    border-bottom-color: #444;
+}
+
+html[data-theme="dark"] a {
+    color: #8ab4f8;
+}
+
 /* ---------- phones ---------- */
 @media only screen and (max-width: 991px) {
     body {
         font-size: 16px;
     }
 
-    .w3-bar .w3-bar-item {
+    .tab {
         padding: 8px 10px;
     }
 
@@ -352,40 +570,4 @@ tr.best-pack {
         width: 60%;
         font-size: 16px;
     }
-}
-
-html[data-theme="dark"] .missiontab {
-    background-color: #6b3434;
-    background-image: none;
-}
-
-html[data-theme="dark"] .missionlinks.complete-mission {
-    background-color: #2f6b44;
-}
-
-/* ---------- best to open ---------- */
-.best-wrap {
-    padding: 8px 12px;
-}
-
-.best-table td {
-    padding: 4px 14px 4px 6px;
-}
-
-.best-table tr:first-child {
-    font-weight: bold;
-}
-
-html[data-theme="dark"] .best-row.even-row {
-    background-color: #262a33;
-}
-
-.best-row.even-row {
-    background-color: #e9eef5;
-}
-
-html[data-theme="dark"] .best-row:hover,
-.best-row:hover {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
 }

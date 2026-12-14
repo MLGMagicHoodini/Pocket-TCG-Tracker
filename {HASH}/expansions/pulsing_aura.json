@@ -179,7 +179,7 @@
     {"id": "B3 146", "name": "Corvisquire", "pack": "Pulsing Aura", "rarity": "♢♢", "tags": [""], "type": "Colorless"},
 
     {"id": "B3 147", "name": "Field Blower", "pack": "Pulsing Aura", "rarity": "♢♢", "tags": [""], "type": "Item"},
-    {"id": "B3 148", "name": "Lucky Egg", "pack": "Pulsing Aura", "rarity": "♢♢", "tags": [""], "type": "Tool"},
+    {"id": "B3 148", "name": "Lucky Egg", "pack": "Pulsing Aura", "rarity": "♢♢", "tags": [""], "type": "Pokémon Tool"},
 
     {"id": "B3 149", "name": "Korrina", "pack": "Pulsing Aura", "rarity": "♢♢", "tags": [""], "type": "Supporter"},
     {"id": "B3 150", "name": "Cabbie", "pack": "Pulsing Aura", "rarity": "♢♢", "tags": [""], "type": "Supporter"},

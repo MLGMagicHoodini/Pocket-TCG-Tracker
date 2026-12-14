@@ -25,7 +25,7 @@ async function load(name) {
   const errors = [];
   for (const base of SOURCES) {
     try {
-      const res = await fetch(base + name);
+      const res = await fetch(base + name, { signal: AbortSignal.timeout(30_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       console.log(`loaded ${name} from ${base}`);
@@ -55,7 +55,8 @@ function mapRarity(label) {
 const TYPES = { grass: "Grass", fire: "Fire", water: "Water", lightning: "Lightning", electric: "Lightning",
   psychic: "Psychic", fighting: "Fighting", darkness: "Darkness", dark: "Darkness", metal: "Metal",
   steel: "Metal", dragon: "Dragon", colorless: "Colorless", fairy: "Fairy", item: "Item",
-  supporter: "Supporter", tool: "Pokémon Tool", "pokémon tool": "Pokémon Tool", "pokemon tool": "Pokémon Tool" };
+  supporter: "Supporter", tool: "Pokémon Tool", "pokémon tool": "Pokémon Tool", "pokemon tool": "Pokémon Tool",
+  normal: "Colorless", stadium: "Stadium" };
 const mapType = (c) => TYPES[String(c.element ?? c.type ?? "").toLowerCase()] ?? "Colorless";
 
 const cards = await load("cards.extra.json").catch(() => load("cards.json"));
@@ -107,7 +108,7 @@ for (const set of setList) {
 
   const packNames = (set.packs ?? []).map((p) => normalizePack(typeof p === "string" ? p : p.name?.en ?? p.name));
   let meta = expansions.find((e) => e.id === code);
-  const file = meta ? meta.location.replace("{HASH}", D) : `${D}/expansions/${code.toLowerCase()}.json`;
+  const file = meta ? meta.location : `${D}/expansions/${code.toLowerCase()}.json`;
   let data, isNew = false;
   if (meta) data = JSON.parse(readFileSync(file, "utf8"));
   else {
@@ -154,7 +155,9 @@ for (const set of setList) {
   } else console.log(`~ ${code}: +${data.cards.length - before} cards`);
   if (dry) continue;
   newCards.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-  const cardLine = (c) => "    " + JSON.stringify(c).replace(/":/g, '": ').replace(/,"/g, ', "');
+  // Same layout as the hand-formatted files: {"id": "A1 001", "tags": ["EX"], ...}
+  const value = (v) => (Array.isArray(v) ? "[" + v.map((x) => JSON.stringify(x)).join(", ") + "]" : JSON.stringify(v));
+  const cardLine = (c) => "    {" + Object.entries(c).map(([k, v]) => `${JSON.stringify(k)}: ${value(v)}`).join(", ") + "}";
   let text = isNew ? null : readFileSync(file, "utf8");
   const packsEnd = '\n  ],\n  "cards": [';
   if (!ratesAdded && text && text.includes(packsEnd) && text.trimEnd().endsWith("\n  ]\n}")) {

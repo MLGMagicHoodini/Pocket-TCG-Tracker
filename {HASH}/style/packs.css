@@ -229,3 +229,67 @@
 .odd-row.mega-shine-pack {
     background-color: #2787ff;
 }
+/* Packs added after the original colour set (any pack without a rule here falls back to a generated colour) */
+.even-row.mega-altaria-pack {
+    background-color: #5b9fd6;
+}
+
+.odd-row.mega-altaria-pack {
+    background-color: #8cbfe6;
+}
+
+.even-row.mega-blaziken-pack {
+    background-color: #e8604a;
+}
+
+.odd-row.mega-blaziken-pack {
+    background-color: #f08a78;
+}
+
+.even-row.mega-gyarados-pack {
+    background-color: #2f78a8;
+}
+
+.odd-row.mega-gyarados-pack {
+    background-color: #5a9cc6;
+}
+
+.even-row.pulsing-aura-pack {
+    background-color: #8a64c4;
+}
+
+.odd-row.pulsing-aura-pack {
+    background-color: #ad92d8;
+}
+
+.even-row.dual-fusion-mega-mewtwo-x-pack {
+    background-color: #7a5fc7;
+}
+
+.odd-row.dual-fusion-mega-mewtwo-x-pack {
+    background-color: #a08ce0;
+}
+
+.even-row.dual-fusion-pikachu-pack {
+    background-color: #f2c91c;
+}
+
+.odd-row.dual-fusion-pikachu-pack {
+    background-color: #f7dc66;
+}
+
+.even-row.volume-13-pack {
+    background-color: #FA7899;
+}
+
+.odd-row.volume-13-pack {
+    background-color: #FD9DB5;
+}
+
+.even-row.mission-pack, .even-row.unknown-pack {
+    background-color: #9aa7b8;
+}
+
+.odd-row.mission-pack, .odd-row.unknown-pack {
+    background-color: #b6c1cf;
+}

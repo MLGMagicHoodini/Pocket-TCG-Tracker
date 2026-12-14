@@ -96,6 +96,24 @@
       "rarities": {
         "-": [0,0,0,0,0]
       }
+    },
+    {
+      "name": "Volume 11",
+      "rarities": {
+        "-": [0,0,0,0,0]
+      }
+    },
+    {
+      "name": "Volume 12",
+      "rarities": {
+        "-": [0,0,0,0,0]
+      }
+    },
+    {
+      "name": "Volume 13",
+      "rarities": {
+        "-": [0,0,0,0,0]
+      }
     }
   ],
   "cards": [
@@ -205,7 +223,7 @@
     {"id": "P-A 104", "name": "Milotic", "pack": "Volume 12", "rarity": "-", "tags": [], "type": "Water"},
     {"id": "P-A 105", "name": "Zorua", "pack": "Volume 12", "rarity": "-", "tags": [], "type": "Darkness"},
     {"id": "P-A 106", "name": "Zoroark", "pack": "Volume 12", "rarity": "-", "tags": [], "type": "Darkness"},
-    {"id": "P-A 107", "name": "Miltank", "pack": "Wonder Pick", "rarity": "-", "tags": [], "type": "Normal"},
+    {"id": "P-A 107", "name": "Miltank", "pack": "Wonder Pick", "rarity": "-", "tags": [], "type": "Colorless"},
     {"id": "P-A 108", "name": "Phanpy", "pack": "Wonder Pick", "rarity": "-", "tags": [], "type": "Fighting"},
     {"id": "P-A 109", "name": "Eevee ex", "pack": "???", "rarity": "-", "tags": ["EX"], "type": "Colorless"},
     {"id": "P-A 110", "name": "Entei ex", "pack": "???", "rarity": "-", "tags": ["EX"], "type": "Fire"},

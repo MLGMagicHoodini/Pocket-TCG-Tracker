@@ -6,13 +6,13 @@
         {"display": "Charmander", "ids": ["B1a 011"]},
         {"display": "Charmeleon", "ids": ["B1a 012"]},
         {"display": "Charizard", "ids": ["B1a 013"]},
-        {"display": "Mega Charizard Y ex", "ids": ["B1a 014", "B1a 046", "B1a 056"]}
+        {"display": "Mega Charizard Y ex", "ids": ["B1a 014", "B1a 077", "B1a 087"]}
       ]
     },
     {
       "name": "Mighty Water Blasts",
       "requirements": [
-        {"display": "Mega Blastoise ex", "ids": ["B1a 020", "B1a 047", "B1a 053"]}, 
+        {"display": "Mega Blastoise ex", "ids": ["B1a 020", "B1a 078", "B1a 084"]}, 
         {"display": "Wartortle", "ids": ["B1a 018"]},
         {"display": "Clauncher", "ids": ["B1a 022"]}
       ]
@@ -20,7 +20,7 @@
     {
       "name": "Overpowering Aromas",
       "requirements": [
-        {"display": "Mega Venusaur ex", "ids": ["B1a 004", "B1a 045", "B1a 052"]}, 
+        {"display": "Mega Venusaur ex", "ids": ["B1a 004", "B1a 076", "B1a 083"]}, 
         {"display": "Spinarak", "ids": ["B1a 005"]},
         {"display": "Mothim", "ids": ["B1a 010"]},
         {"display": "Spritzee", "ids": ["B1a 035"]}

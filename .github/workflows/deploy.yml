@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # let a running deploy finish instead of cancelling it half way
 
 jobs:
   build:
@@ -25,11 +25,21 @@ jobs:
         with:
           node-version: 22
 
-      # Scheduled runs only: sync new cards/sets, commit them if anything changed
+      # Scheduled / manual runs: pull new cards and sets from the open dataset (nothing is committed yet)
       - name: Sync card data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'push'
+        run: node scripts/sync-data.mjs
+
+      # Bad data must fail here, BEFORE anything is pushed to main
+      - name: Validate data
+        run: node scripts/validate.mjs
+
+      - name: Run tests
+        run: npm test
+
+      - name: Commit synced data
+        if: github.event_name != 'push'
         run: |
-          node scripts/sync-data.mjs
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,11 +48,10 @@ jobs:
             git push
           fi
 
-      - name: Validate data
-        run: node scripts/validate.mjs
-
+      # Use the id of the commit that is actually deployed (after a sync commit it is not GITHUB_SHA),
+      # so browsers never keep serving old data from the previous build folder.
       - name: Build
-        run: node scripts/build.mjs
+        run: HASH="$(git rev-parse --short HEAD)" node scripts/build.mjs
 
       - uses: actions/upload-pages-artifact@v3
         with:
