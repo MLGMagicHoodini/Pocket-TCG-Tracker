@@ -90,7 +90,7 @@
     {"id": "P-B 021", "name": "Onix", "pack": "Volume 3", "rarity": "-", "tags": [], "type": "Fighting"},
     {"id": "P-B 022", "name": "Hawlucha", "pack": "Volume 3", "rarity": "-", "tags": [], "type": "Fighting"},
     {"id": "P-B 023", "name": "Genesect", "pack": "Volume 3", "rarity": "-", "tags": [], "type": "Metal"},
-    {"id": "P-B 024", "name": "Mega Latios ex", "pack": "Volume 3", "rarity": "-", "tags": [], "type": "Dragon"},
+    {"id": "P-B 024", "name": "Mega Latios ex", "pack": "Volume 3", "rarity": "-", "tags": ["EX"], "type": "Dragon"},
     {"id": "P-B 025", "name": "Jirachi", "pack": "All", "rarity": "-", "tags": [], "type": "Psychic"},
     {"id": "P-B 026", "name": "Mudkip", "pack": "Volume 4", "rarity": "-", "tags": [], "type": "Water"},
     {"id": "P-B 027", "name": "Plusle", "pack": "Volume 4", "rarity": "-", "tags": [], "type": "Lightning"},

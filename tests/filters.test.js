@@ -49,3 +49,17 @@ test("view filter: hide owned and rarity chips (EX matches the tag)", () => {
   assert.equal(passesView(pikaEx, { owned, rarities: ["♢", "EX"] }), true);
   assert.equal(passesView(pikaEx, { owned, rarities: ["♢♢♢♢"] }), true);
 });
+
+test("name search ignores accents, case and apostrophe style", () => {
+  const comm = card("A4b 316", "Pokemon Communication");
+  const farfetchd = card("A1 198", "Farfetch'd");
+  const curly = card("B1a 066", "Clemont’s Backpack");
+  const accented = card("X 001", "Pokémon Tool Thing");
+  const f = (text) => makeCardFilter({ text }, meta);
+  assert.equal(f("Pokémon Communication")(comm), true); // typed with the accent, stored without
+  assert.equal(f("pokemon tool")(accented), true);      // typed without, stored with
+  assert.equal(f("Farfetch’d")(farfetchd), true);       // curly apostrophe (as in the game) vs straight in the data
+  assert.equal(f("farfetch'd")(card("A1 198", "Farfetch’d")), true);
+  assert.equal(f("clemont's")(curly), true);
+  assert.equal(f("zzz")(comm), false);
+});

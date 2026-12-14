@@ -1,0 +1,12 @@
+{
+  "A1 216":  { "fields": ["type"], "why": "Fossils are Item cards; the dataset lists them as Colorless" },
+  "A1 217":  { "fields": ["type"], "why": "Fossils are Item cards; the dataset lists them as Colorless" },
+  "A1 218":  { "fields": ["type"], "why": "Old Amber is an Item card; the dataset lists it as Colorless" },
+  "A1a 063": { "fields": ["type"], "why": "Old Amber is an Item card; the dataset lists it as Colorless" },
+  "A2 144":  { "fields": ["type"], "why": "Fossils are Item cards; the dataset lists them as Colorless" },
+  "A2 145":  { "fields": ["type"], "why": "Fossils are Item cards; the dataset lists them as Colorless" },
+  "A4b 312": { "fields": ["type"], "why": "Old Amber is an Item card; the dataset lists it as Colorless" },
+  "A4b 313": { "fields": ["type"], "why": "Old Amber is an Item card; the dataset lists it as Colorless" },
+  "B1 214":  { "fields": ["type"], "why": "Fossils are Item cards; the dataset lists them as Colorless" },
+  "B1 216":  { "fields": ["type"], "why": "Fossils are Item cards; the dataset lists them as Colorless" }
+}

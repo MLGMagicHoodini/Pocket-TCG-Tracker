@@ -37,6 +37,13 @@ jobs:
       - name: Run tests
         run: npm test
 
+      # Sync only ADDS missing cards. This reports existing cards whose name/rarity/type differ from the dataset
+      # (shows as a warning, never blocks the deploy). Fix a set with: node scripts/check-upstream.mjs --fix <SET>
+      - name: Compare existing cards with the dataset (informational)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node scripts/check-upstream.mjs
+
       - name: Commit synced data
         if: github.event_name != 'push'
         run: |

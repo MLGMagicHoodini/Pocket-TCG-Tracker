@@ -3,61 +3,20 @@
 //
 //  * New sets are created automatically (cards, pack names, standard count).
 //  * Existing sets only get cards that are missing; hand-written fields (missions, pack pull rates,
-//    card tags, anything already present) are NEVER overwritten.
+//    card tags, anything already present) are NEVER overwritten. To find (and fix) existing cards that
+//    differ from the dataset, use scripts/check-upstream.mjs.
 //
-// Usage:  node scripts/sync-data.mjs                 (downloads from the jsDelivr CDN)
+// Usage:  node scripts/sync-data.mjs                 (downloads the dataset from GitHub, jsDelivr as fallback)
 //         node scripts/sync-data.mjs --from ./dir    (reads cards.extra.json + sets.json from a local dir)
 //         node scripts/sync-data.mjs --dry           (print what would change, write nothing)
 import { readFileSync, writeFileSync } from "node:fs";
+import { load as loadFile, CODES, mapRarity, mapType, SET_ALIASES, NO_RARITY_SETS, normalizePack, cardId, packFor, tagsFor, cardLine } from "./lib/dataset.mjs";
 
 const D = "{HASH}";
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
 const fromDir = args.includes("--from") ? args[args.indexOf("--from") + 1] : null;
-// GitHub main is usually newer than the npm package, so try it first; jsDelivr is the fallback.
-const SOURCES = [
-  "https://raw.githubusercontent.com/flibustier/pokemon-tcg-pocket-database/main/dist/",
-  "https://cdn.jsdelivr.net/npm/pokemon-tcg-pocket-database@latest/dist/",
-];
-
-async function load(name) {
-  if (fromDir) return JSON.parse(readFileSync(`${fromDir}/${name}`, "utf8"));
-  const errors = [];
-  for (const base of SOURCES) {
-    try {
-      const res = await fetch(base + name, { signal: AbortSignal.timeout(30_000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = await res.json();
-      console.log(`loaded ${name} from ${base}`);
-      return json;
-    } catch (e) { errors.push(`${base + name}: ${e.message}`); }
-  }
-  throw new Error("Could not download " + name + "\n  " + errors.join("\n  "));
-}
-
-/** Converts the dataset's rarity label to the symbols used by this app. Returns null if unknown. */
-// The dataset uses letter codes for newer sets (verified against the rarity counts of existing sets)
-const CODES = { C: "\u2662", U: "\u2662\u2662", R: "\u2662\u2662\u2662", RR: "\u2662\u2662\u2662\u2662",
-  AR: "\u2606", SR: "\u2606\u2606", SAR: "\u2606\u2606", IM: "\u2606\u2606\u2606", UR: "\u265b",
-  S: "\u263c", SSR: "\u263c\u263c" };
-function mapRarity(label) {
-  const s = String(label ?? "").trim();
-  if (CODES[s]) return CODES[s];
-  if (/crown|♛/i.test(s)) return "♛";
-  const count = (re) => (s.match(re) || []).length;
-  const diamonds = count(/[◊♢◇]/g), stars = count(/[☆★]/g), shiny = count(/[✵☼]/g);
-  if (diamonds && diamonds <= 4 && !stars && !shiny) return "♢".repeat(diamonds);
-  if (stars && stars <= 3 && !diamonds && !shiny) return "☆".repeat(stars);
-  if (shiny && shiny <= 2) return "☼".repeat(shiny);
-  return null;
-}
-
-const TYPES = { grass: "Grass", fire: "Fire", water: "Water", lightning: "Lightning", electric: "Lightning",
-  psychic: "Psychic", fighting: "Fighting", darkness: "Darkness", dark: "Darkness", metal: "Metal",
-  steel: "Metal", dragon: "Dragon", colorless: "Colorless", fairy: "Fairy", item: "Item",
-  supporter: "Supporter", tool: "Pokémon Tool", "pokémon tool": "Pokémon Tool", "pokemon tool": "Pokémon Tool",
-  normal: "Colorless", stadium: "Stadium" };
-const mapType = (c) => TYPES[String(c.element ?? c.type ?? "").toLowerCase()] ?? "Colorless";
+const load = (name) => loadFile(name, fromDir);
 
 const cards = await load("cards.extra.json").catch(() => load("cards.json"));
 const sets = await load("sets.json");
@@ -90,13 +49,6 @@ const unknownRateCodes = new Set();
 
 const expansions = JSON.parse(readFileSync(`${D}/expansions.json`, "utf8"));
 
-// Dataset set codes that differ from the ids used in this app
-const SET_ALIASES = { "PROMO-A": "P-A", "PROMO-B": "P-B", "PROMO-C": "P-C" };
-// Promo sets use "-" as rarity in this app (they have no rarity/pull-rate system)
-const NO_RARITY_SETS = new Set(["P-A", "P-B", "P-C", "SP1"]);
-/** "Vol. 3" / "B Series Vol. 3" -> "Volume 3" (naming used by the existing data) */
-const normalizePack = (n) => String(n).replace(/^.*?\bVol\.?\s*(\d+)$/i, "Volume $1");
-
 const problems = [];
 let added = 0, createdSets = 0;
 
@@ -122,16 +74,14 @@ for (const set of setList) {
   const before = data.cards.length;
   const newCards = [], newPacks = [];
   for (const c of setCards) {
-    const id = `${code} ${String(c.number).padStart(3, "0")}`;
+    const id = cardId(code, c.number);
     if (have.has(id)) continue;
     const rarity = NO_RARITY_SETS.has(code) ? "-" : mapRarity(c.rarity);
     if (!rarity) { problems.push(`${id} ${c.name}: unknown rarity ${JSON.stringify(c.rarity)}`); continue; }
     const inPacks = (c.packs ?? []).map(normalizePack);
-    let pack = "All";
-    if (inPacks.length === 1 && packNames.length > 1) pack = inPacks[0];
-    else if (inPacks.length > 1 && inPacks.length < packNames.length) pack = inPacks; // card in several (not all) packs
+    const pack = packFor(inPacks, packNames);
     for (const pn of inPacks) if (!data.packs.some((p) => p.name === pn)) { newPacks.push(pn); data.packs.push({ name: pn, rarities: {} }); }
-    const card = { id, name: c.name, pack, rarity, tags: /\bex\b/i.test(c.name) ? ["EX"] : [], type: mapType(c) };
+    const card = { id, name: c.name, pack, rarity, tags: tagsFor(c.name), type: mapType(c) };
     newCards.push(card);
     data.cards.push(card);
     added++;
@@ -155,9 +105,6 @@ for (const set of setList) {
   } else console.log(`~ ${code}: +${data.cards.length - before} cards`);
   if (dry) continue;
   newCards.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-  // Same layout as the hand-formatted files: {"id": "A1 001", "tags": ["EX"], ...}
-  const value = (v) => (Array.isArray(v) ? "[" + v.map((x) => JSON.stringify(x)).join(", ") + "]" : JSON.stringify(v));
-  const cardLine = (c) => "    {" + Object.entries(c).map(([k, v]) => `${JSON.stringify(k)}: ${value(v)}`).join(", ") + "}";
   let text = isNew ? null : readFileSync(file, "utf8");
   const packsEnd = '\n  ],\n  "cards": [';
   if (!ratesAdded && text && text.includes(packsEnd) && text.trimEnd().endsWith("\n  ]\n}")) {

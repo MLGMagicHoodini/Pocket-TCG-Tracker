@@ -25,6 +25,12 @@ for (const meta of expansions) {
     if (!RARITIES.includes(c.rarity)) errors.push(`${meta.name}: ${c.id} unknown rarity ${JSON.stringify(c.rarity)}`);
     if (!hasIcon(c.type)) errors.push(`${meta.name}: ${c.id} ${c.name} has type "${c.type}" but there is no icon for it (add images/icons/${c.type}.png or an alias in config.js)`);
     if (!Array.isArray(c.tags)) warnings.push(`${meta.name}: ${c.id} has no tags array`);
+    else {
+      if (c.tags.some(t => typeof t !== "string" || t.trim() === "")) warnings.push(`${meta.name}: ${c.id} ${c.name} has an empty tag`);
+      const isEx = /\bex\b/i.test(c.name);
+      if (isEx && !c.tags.includes("EX")) warnings.push(`${meta.name}: ${c.id} ${c.name} is an ex card without the EX tag (tag:ex / EX filter miss it)`);
+      if (!isEx && c.tags.includes("EX")) warnings.push(`${meta.name}: ${c.id} ${c.name} has the EX tag but no "ex" in its name (intended?)`);
+    }
     for (const pk of [].concat(c.pack)) if (pk !== "All" && !packNames.has(pk)) warnings.push(`${meta.name}: ${c.id} pack "${pk}" not in packs list`);
   }
 
@@ -49,7 +55,12 @@ for (const meta of expansions) {
   for (const p of data.packs) {
     const rows = Object.entries(p.rarities ?? {});
     if (!rows.some(([, slots]) => slots.some(x => x > 0))) continue; // no rates (promos / not filled in yet)
-    const off = [0, 1, 2, 3, 4].map(i => [i + 1, rows.reduce((s, [, slots]) => s + (slots[i] ?? 0), 0)]).filter(([, sum]) => Math.abs(sum - 1) > 0.005);
+    // Shiny rates (B-series) approximate the optional 6th card of the "+1" pack, so they are extra mass on top of the
+    // 5 normal slots. A slot is fine if it adds up to 100% either with or without the shiny rarities.
+    const SHINY = new Set(["☼", "☼☼"]);
+    const slotSum = (i, skipShiny) => rows.reduce((sum, [rarity, slots]) => sum + (skipShiny && SHINY.has(rarity) ? 0 : slots[i] ?? 0), 0);
+    const off = [0, 1, 2, 3, 4].map(i => [i + 1, slotSum(i, false), slotSum(i, true)])
+      .filter(([, withShiny, without]) => Math.abs(withShiny - 1) > 0.005 && Math.abs(without - 1) > 0.005);
     if (off.length) warnings.push(`${meta.name}: pack "${p.name}" pull rates: ${off.map(([slot, sum]) => `slot ${slot} adds up to ${(sum * 100).toFixed(2)}%`).join(", ")} (should be 100%)`);
     for (const [rarity, slots] of rows) {
       if (slots.some(x => x > 0) && !pool[p.name]?.[rarity]) warnings.push(`${meta.name}: pack "${p.name}" has a pull rate for ${rarity} but no ${rarity} cards (rate is ignored)`);

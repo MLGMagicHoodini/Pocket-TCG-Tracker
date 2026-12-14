@@ -1,5 +1,10 @@
 // Card-list filtering: the name/tag search box, mission filters, and the rarity chips / "hide owned" view.
 
+/** Lower-cases and removes accents and apostrophe styles, so "pokemon" finds "Pokémon" and "farfetch'd" finds "Farfetch’d". */
+export function foldText(s) {
+    return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019`\u00b4]/g, "'").toLowerCase();
+}
+
 const normTag = (tag) => String(tag).trim().toLowerCase().replace(/\s+/g, "_");
 
 function cardNumber(card) {
@@ -13,7 +18,7 @@ function cardNumber(card) {
  * Returns null when the text is empty (= no filtering).
  */
 export function parseTextFilter(text) {
-    let s = String(text ?? "").trim().toLowerCase();
+    let s = foldText(text).trim();
     const invert = s.startsWith("!");
     if (invert) s = s.slice(1).trim();
     if (s.startsWith("tag:")) {
@@ -31,7 +36,7 @@ export function matchesTextFilter(card, meta, parsed) {
             ? cardNumber(card) > (meta?.standard ?? Infinity)
             : (card.tags ?? []).some(tag => normTag(tag) === parsed.value);
     } else {
-        hit = String(card.name ?? "").toLowerCase().includes(parsed.value);
+        hit = foldText(card.name).includes(parsed.value);
     }
     return parsed.invert ? !hit : hit;
 }
