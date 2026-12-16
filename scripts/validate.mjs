@@ -97,6 +97,10 @@ try {
     }
     const rarities = new Set(group.map((id) => byId.get(id)?.rarity));
     if (rarities.size > 1) warnings.push(`links.json: ${JSON.stringify(group)} have different rarities`);
+    const names = new Set(group.map((id) => String(byId.get(id)?.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").toLowerCase()));
+    if (names.size > 1) warnings.push(`links.json: ${JSON.stringify(group)} have different names (a wrong link makes ticking one card tick another)`);
+    const setIds = group.map((id) => id.slice(0, id.lastIndexOf(" ")));
+    if (new Set(setIds).size < group.length) warnings.push(`links.json: ${JSON.stringify(group)} has two cards of the same set`);
   }
 } catch (e) { warnings.push(`links.json not checked: ${e.message}`); }
 

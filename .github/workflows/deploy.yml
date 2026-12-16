@@ -30,6 +30,11 @@ jobs:
         if: github.event_name != 'push'
         run: node scripts/sync-data.mjs
 
+      # Same card reprinted in several sets (Deluxe Packs...): ticking one ticks all of them
+      - name: Sync card links
+        if: github.event_name != 'push'
+        run: node scripts/sync-links.mjs
+
       # Bad data must fail here, BEFORE anything is pushed to main
       - name: Validate data
         run: node scripts/validate.mjs

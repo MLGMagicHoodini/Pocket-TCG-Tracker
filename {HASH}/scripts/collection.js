@@ -94,6 +94,11 @@ export function ownedSet() {
     return owned;
 }
 
+/** Ids of the other prints of the same card (same card reprinted in another set), or [] */
+export function linkedIds(id) {
+    return (groups.get(id) ?? []).filter(other => other !== id);
+}
+
 export function isOwned(id) {
     return owned.has(id);
 }

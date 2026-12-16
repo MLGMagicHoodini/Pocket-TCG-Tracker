@@ -210,7 +210,15 @@ th {
 
 .card-id {
     font-weight: bolder;
-    width: 80px;
+    width: 95px;
+    white-space: nowrap;
+}
+
+.link-mark {
+    margin-left: 3px;
+    font-weight: normal;
+    opacity: 0.75;
+    cursor: help;
 }
 
 /* Default zebra rows; packs.css overrides these for known packs, unknown packs get --pack-even/--pack-odd */

@@ -21,6 +21,13 @@ function typeIcon(type) {
     return img;
 }
 
+/** "⇄" next to cards that are the same card as one in another set: ticking one ticks all of them. */
+function linkMark(id) {
+    const others = collection.linkedIds(id);
+    if (others.length === 0) return null;
+    return el("span", {class: "link-mark", title: `Same card as ${others.join(", ")}. Ticking it here ticks it there too.`}, "\u21c4");
+}
+
 export function renderSetView(container, {meta, data}) {
     // Search text and mission filter. Kept in memory only: they reset whenever you open a set.
     const state = {text: "", ids: null, idsLabel: "", mission: null};
@@ -121,7 +128,7 @@ export function renderSetView(container, {meta, data}) {
         boxes.set(card.id, box);
         return el("tr", {class: `${packClass(packs[0])} ${index % 2 === 0 ? "even-row" : "odd-row"}`, style: packRowStyle(packs[0])},
             el("td", {class: "cardbox"}, el("label", {class: "owned-label"}, box)),
-            el("td", {class: "card-id"}, card.id + "\u00a0"),
+            el("td", {class: "card-id"}, card.id, linkMark(card.id), "\u00a0"),
             el("td", {class: "cardbox"}, typeIcon(card.type)),
             el("td", {}, card.name),
             el("td", {}, packs.join(" + ")),

@@ -2,6 +2,9 @@
 // A "link" means: the same card printed in two sets (different numbers). The app then treats owning one as owning both.
 // Reprints with DIFFERENT art are different cards in-game, so review the list before adding anything.
 //
+// NOTE: matching by name is unreliable (e.g. a dozen different Bulbasaur prints). scripts/sync-links.mjs links cards by
+// their image file instead and is what keeps links.json up to date; this helper only lists name matches.
+//
 // Usage: node scripts/find-links.mjs B4b
 import { readFileSync } from "node:fs";
 
